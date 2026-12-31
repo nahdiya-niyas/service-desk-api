@@ -1,0 +1,8 @@
+﻿services:
+  backend:
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/invalid-health-check"]
+      interval: 5s
+      timeout: 3s
+      retries: 2
+      start_period: 5s
