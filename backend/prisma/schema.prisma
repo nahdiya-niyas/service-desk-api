@@ -1,0 +1,67 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  REQUESTER
+  AGENT
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role
+  createdAt    DateTime @default(now())
+
+  ownedTickets    Ticket[]      @relation("TicketOwner")
+  assignedTickets Ticket[]      @relation("TicketAgent")
+  ticketEvents    TicketEvent[]
+}
+
+model Ticket {
+  id              String       @id @default(cuid())
+  title           String
+  description     String
+  priority        Priority
+  status          TicketStatus @default(OPEN)
+  ownerId         String
+  assignedAgentId String?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  owner         User          @relation("TicketOwner", fields: [ownerId], references: [id])
+  assignedAgent User?         @relation("TicketAgent", fields: [assignedAgentId], references: [id])
+  events        TicketEvent[]
+}
+
+model TicketEvent {
+  id             String       @id @default(cuid())
+  ticketId       String
+  actorId        String
+  previousStatus TicketStatus
+  newStatus      TicketStatus
+  createdAt      DateTime     @default(now())
+
+  ticket Ticket @relation(fields: [ticketId], references: [id])
+  actor  User   @relation(fields: [actorId], references: [id])
+}

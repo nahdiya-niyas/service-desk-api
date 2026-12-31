@@ -1,0 +1,40 @@
+# ── Secrets ───────────────────────────────────────────────────────────────────
+.env
+backend/.env
+frontend/.env
+
+# ── Dependencies ──────────────────────────────────────────────────────────────
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# ── Build output ──────────────────────────────────────────────────────────────
+backend/dist/
+frontend/dist/
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log
+logs/
+backend/logs/
+
+# ── Test / coverage ───────────────────────────────────────────────────────────
+coverage/
+backend/coverage/
+.nyc_output/
+
+# ── OS / editor ───────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Additional environment secret protection
+.env.*
+!.env.example
+backend/.env.*
+!backend/.env.example
+frontend/.env.*
+!frontend/.env.example
+
+# Generated seed output
+backend/dist-seed/
